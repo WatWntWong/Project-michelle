@@ -1,21 +1,136 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Project Michelle</title>
-<style>
-:root{--rose:#b85c70;--ink:#25252b;--muted:#68707c;--cream:#fbf8f3;--line:#e8e1da}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui}header{padding:18px 6%;background:white;border-bottom:1px solid var(--line);font-weight:800;font-size:1.25rem}header span{color:var(--rose)}main{max-width:1000px;margin:auto;padding:28px 20px 60px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding:30px 0}h1{font-size:clamp(2.6rem,7vw,4.8rem);line-height:1;letter-spacing:-.06em;margin:10px 0 18px}.muted{color:var(--muted)}.kicker{color:var(--rose);font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.quote,.panel,.person{background:white;border:1px solid var(--line);border-radius:20px;padding:22px}.quote{background:#f2dce1;font:1.5rem Georgia;min-height:190px;display:flex;align-items:center}.btn,button{background:var(--rose);color:white;border:0;border-radius:11px;padding:12px 17px;font-weight:750;cursor:pointer}.secondary{background:white;color:var(--rose);border:1px solid #f0d4dc}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.section{margin-top:32px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.person h3{margin:8px 0 0}.avatar{height:100px;border-radius:14px;background:linear-gradient(135deg,#ead0d6,#f4e9dd);display:grid;place-items:center;font-size:2.5rem}.tag{display:inline-block;background:#f7f0ed;border-radius:30px;padding:4px 9px;margin:8px 4px 0 0;font-size:.8rem}form{display:grid;grid-template-columns:1fr 1fr;gap:13px}label{font-weight:700;font-size:.9rem}input,select,textarea{display:block;width:100%;padding:11px;border:1px solid #d9d2cb;border-radius:9px;margin-top:5px;font:inherit}textarea{min-height:90px}.wide{grid-column:1/-1}.notice{background:#eef6f1;padding:12px;border-radius:9px;margin-top:14px;color:#315b4c}footer{text-align:center;border-top:1px solid var(--line);padding:20px;color:var(--muted);font-size:.85rem}@media(max-width:700px){.hero{grid-template-columns:1fr}.cards{grid-template-columns:1fr}form{grid-template-columns:1fr}.wide{grid-column:auto}}
-</style></head><body><header>Project <span>Michelle</span></header><main>
-<section class="hero"><div><div class="kicker">A more thoughtful way to meet</div><h1>Compatibility first.<br>Connection next.</h1><p class="muted">Meet people who fit your life, values, and idea of a good relationship. Thoughtful introductions, not endless swiping.</p><div class="row"><button onclick="document.querySelector('#profile').scrollIntoView({behavior:'smooth'})">Create your profile</button><button class="secondary" onclick="document.querySelector('#discover').scrollIntoView({behavior:'smooth'})">Preview matches</button></div></div><div class="quote">“The right connection should feel like being able to be yourself.”</div></section>
-<section id="discover" class="section"><div class="kicker">Sample discovery</div><h2>Potential connections</h2><p class="muted">Fictional demo profiles only—not real members.</p><div class="cards" id="cards"></div></section>
-<section id="profile" class="section"><div class="kicker">Your introduction</div><h2>Create a sample profile</h2><p class="muted">This draft stays in this browser on this device.</p><div class="panel"><form id="form">
-<div><label>Display name<input id="name" required placeholder="What should members call you?"></label></div><div><label>Age (18+)<input id="age" type="number" min="18" max="110" required></label></div>
-<div><label>General area<input id="area" placeholder="City or ZIP area"></label></div><div><label>Preferred distance<select id="distance"><option>10 miles</option><option selected>20 miles</option><option>30 miles</option><option>50 miles</option><option>Open to distance</option></select></label></div>
-<div><label>Relationship goal<select id="goal"><option>Long-term relationship</option><option>Companionship, see where it goes</option><option>Dating, taking it slowly</option></select></label></div><div><label>Preferred pace<select id="pace"><option>Take time getting to know each other</option><option>Open if it feels right</option><option>Ready for commitment</option></select></label></div>
-<div class="wide"><label>Interests<input id="interests" placeholder="Movies, cooking, pool, beach days"></label></div><div class="wide"><label>A little about you<textarea id="about" placeholder="What makes time together enjoyable? What matters to you?"></textarea></label></div>
-<div class="wide"><label><input id="consent" type="checkbox" required style="display:inline;width:auto"> I understand this is a local demo and my profile is not published.</label></div><div class="wide row"><button>Save draft on this device</button><button type="button" class="secondary" id="clear">Clear draft</button></div></form><div id="status" class="notice" hidden></div></div></section>
-<section class="section panel"><h3>Important: prototype, not a live dating service</h3><p class="muted">This version has no real accounts, shared database, real members, photo uploads, identity verification, moderation, or messaging. Introduction buttons are demos and do not contact anyone. Those features require a secure backend and privacy/safety work before public launch.</p></section></main><footer>Project Michelle · Early prototype · Sample profiles are fictional</footer>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174b2b">
+  <meta name="description" content="PEARUS — Find Your Perfect Pear. Meet with purpose and build meaningful connections.">
+  <title>PEARUS — Find Your Perfect Pear</title>
+  <style>
+    :root{--green:#174b2b;--leaf:#438b45;--lime:#e9f3df;--cream:#fffaf0;--red:#a51f35;--ink:#25352a;--muted:#68756b;--gold:#e7bd62}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fffdf8;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:5;background:#fffdf8ee;backdrop-filter:blur(12px);border-bottom:1px solid #e9eee5}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-family:Georgia,serif;font-size:1.8rem;font-weight:800;letter-spacing:.08em;color:var(--green)}.brand span{color:var(--red)}
+    .links{display:flex;align-items:center;gap:26px;font-weight:650;font-size:.94rem}.links a:hover{color:var(--leaf)}
+    .btn{display:inline-flex;justify-content:center;align-items:center;border:0;border-radius:999px;padding:13px 23px;background:var(--green);color:white;font-weight:750;cursor:pointer;box-shadow:0 7px 18px #174b2b20}
+    .btn:hover{background:#23683a;transform:translateY(-1px)}.btn.alt{background:white;color:var(--green);border:1px solid #cbd9c8;box-shadow:none}
+    .hero{background:radial-gradient(circle at 80% 20%,#f8e7e2 0,transparent 28%),linear-gradient(135deg,#f7f9ef,#fffaf0);padding:56px 0 70px}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:38px}
+    .eyebrow{color:var(--leaf);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+    h1{font-family:Georgia,serif;color:var(--green);font-size:clamp(2.7rem,6vw,4.8rem);line-height:1.02;margin:13px 0 18px;letter-spacing:-.035em}
+    h1 em{font-style:normal;color:var(--red)}.hero p{font-size:1.12rem;color:#58675a;max-width:550px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.hero-note{font-size:.84rem!important;margin-top:17px;color:#7a857b!important}
+    .hero-art{background:white;border-radius:34px;padding:15px;box-shadow:0 20px 60px #244d2b18;border:1px solid #eef0e8}
+    .hero-art img{width:100%;height:auto;display:block;border-radius:24px}
+    section{padding:76px 0}.section-head{text-align:center;max-width:680px;margin:0 auto 38px}.section-head h2{font:700 clamp(2rem,4vw,3rem)/1.1 Georgia,serif;color:var(--green);margin:8px 0 12px}.section-head p{color:var(--muted);margin:0}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.step{padding:27px;border:1px solid #e5ecdf;border-radius:22px;background:white}.step .num{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:var(--green);font-weight:900}.step h3{color:var(--green);margin:16px 0 7px}.step p{color:var(--muted);margin:0}
+    .soft{background:#f5f8ef}.profiles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.profile{overflow:hidden;background:white;border:1px solid #e4ebdf;border-radius:22px}.avatar{height:150px;display:grid;place-items:center;font-size:4.5rem;background:linear-gradient(135deg,#e9f2df,#fff0e8)}.profile:nth-child(2) .avatar{background:linear-gradient(135deg,#f7e8e5,#f9f1dc)}.profile:nth-child(3) .avatar{background:linear-gradient(135deg,#e5eff3,#f3eddf)}.profile-body{padding:20px}.profile h3{margin:0;color:var(--green)}.profile small{color:var(--leaf);font-weight:700}.profile p{color:var(--muted);font-size:.93rem}
+    .notice{font-size:.82rem;color:#7a857b;text-align:center;margin:18px auto 0;max-width:720px}
+    .promise{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}.promise-card{background:var(--green);color:white;padding:34px;border-radius:28px}.promise-card h2{font:700 2.2rem Georgia,serif;margin:0 0 12px}.promise-card p{color:#e3eee2}.promise-list{display:grid;gap:15px}.promise-item{display:flex;gap:13px;align-items:flex-start}.check{color:var(--leaf);font-size:1.25rem;font-weight:900}
+    .join{background:linear-gradient(135deg,#fff6e8,#f2f7e9);text-align:center}.join h2{font:700 clamp(2rem,4vw,3rem) Georgia,serif;color:var(--green);margin:0 0 12px}.join p{color:var(--muted);max-width:600px;margin:0 auto 24px}
+    footer{background:#123d24;color:#e8f0e6;padding:34px 0}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}.foot strong{font:800 1.4rem Georgia,serif;letter-spacing:.1em}.foot small{color:#c3d4c3}
+    .modal{position:fixed;inset:0;background:#102718a8;display:none;place-items:center;padding:18px;z-index:10}.modal.open{display:grid}.dialog{background:white;border-radius:24px;padding:26px;width:min(520px,100%);max-height:90vh;overflow:auto}.dialog h2{font:700 1.8rem Georgia,serif;color:var(--green);margin:0 0 6px}.dialog p{color:var(--muted);margin-top:0}.field{display:grid;gap:6px;margin:13px 0;text-align:left}.field label{font-weight:700;font-size:.9rem}.field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1px solid #ccd8c8;border-radius:12px;font:inherit;background:white}.field input:focus,.field select:focus{outline:2px solid #9dc79a;border-color:var(--leaf)}.close{float:right;border:0;background:#edf3e9;border-radius:50%;width:36px;height:36px;font-size:1.2rem;cursor:pointer}
+    .toast{display:none;margin-top:12px;padding:12px;border-radius:12px;background:#edf6e8;color:var(--green);font-weight:650}.toast.show{display:block}
+    @media(max-width:760px){.links{gap:12px;font-size:.83rem}.links .hide-mobile{display:none}.hero-grid,.promise{grid-template-columns:1fr}.hero{padding:38px 0 48px}.hero-art{max-width:520px;margin:auto}.steps,.profiles{grid-template-columns:1fr}.step{padding:22px}section{padding:58px 0}.nav{min-height:66px}.brand{font-size:1.5rem}}
+    @media(max-width:390px){.links{gap:8px}.links a{font-size:.78rem}.nav>.btn{padding:10px 14px;font-size:.85rem}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="PEARUS home">PEAR<span>U</span>S</a>
+    <nav class="links" aria-label="Main navigation">
+      <a href="#how">How it works</a><a href="#values" class="hide-mobile">Our approach</a><a href="#examples" class="hide-mobile">Examples</a>
+    </nav>
+    <button class="btn" onclick="openJoin()">Join the interest list</button>
+  </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">A more meaningful way to meet</div>
+        <h1>Find Your Perfect <em>Pear.</em></h1>
+        <p>Good connections start with more than a swipe. PEARUS is being built for people who want to meet with purpose, discover shared values, and make room for something real.</p>
+        <div class="hero-actions"><button class="btn" onclick="openJoin()">Get launch updates</button><a class="btn alt" href="#how">See how it works</a></div>
+        <p class="hero-note">A new kind of matchmaking community is growing. Be part of the beginning.</p>
+      </div>
+      <div class="hero-art"><img src="assets/pearus-logo.webp" alt="Two smiling pear characters hugging above the PEARUS name and Find Your Perfect Pear slogan"></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Simple by design</div><h2>More than a pretty profile.</h2><p>Our goal is to help people discover meaningful compatibility—not just collect matches.</p></div>
+      <div class="steps">
+        <article class="step"><div class="num">1</div><h3>Tell us about you</h3><p>Share your interests, values, relationship goals, and the qualities that matter most.</p></article>
+        <article class="step"><div class="num">2</div><h3>Look beyond the surface</h3><p>Explore compatibility built around what you have in common and what you are looking for.</p></article>
+        <article class="step"><div class="num">3</div><h3>Make a real connection</h3><p>Choose whether to express interest and take the next step when the feeling is mutual.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft" id="examples">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">A glimpse of the experience</div><h2>People are more than a photo.</h2><p>These sample cards show the kind of thoughtful profiles PEARUS is being designed around.</p></div>
+      <div class="profiles">
+        <article class="profile"><div class="avatar" aria-hidden="true">🌻</div><div class="profile-body"><h3>Jordan, 34</h3><small>Sample profile · Loves the outdoors</small><p>Happiest exploring a new trail, cooking with friends, or planning a weekend road trip.</p></div></article>
+        <article class="profile"><div class="avatar" aria-hidden="true">🎨</div><div class="profile-body"><h3>Casey, 39</h3><small>Sample profile · Creative spirit</small><p>Enjoys live music, quiet coffee shops, good conversation, and learning something new.</p></div></article>
+        <article class="profile"><div class="avatar" aria-hidden="true">📚</div><div class="profile-body"><h3>Alex, 36</h3><small>Sample profile · Homebody with curiosity</small><p>Loves movie nights, trying new recipes, weekend markets, and meaningful conversations.</p></div></article>
+      </div>
+      <p class="notice">The people shown are fictional examples, not registered PEARUS members. No member matching or messaging is active yet.</p>
+    </div>
+  </section>
+
+  <section id="values">
+    <div class="wrap promise">
+      <div class="promise-card"><div class="eyebrow" style="color:#c5e6b7">What we're building</div><h2>Better connections, built on respect.</h2><p>PEARUS is being designed around intentional dating, honest profiles, and treating people like people—not products.</p></div>
+      <div class="promise-list">
+        <div class="promise-item"><div class="check">♥</div><div><strong>Purpose over endless swiping</strong><br><span style="color:var(--muted)">Make room for compatibility and shared intentions.</span></div></div>
+        <div class="promise-item"><div class="check">♥</div><div><strong>Privacy matters</strong><br><span style="color:var(--muted)">Personal information should be handled carefully and never sold.</span></div></div>
+        <div class="promise-item"><div class="check">♥</div><div><strong>Safety is essential</strong><br><span style="color:var(--muted)">Real launch plans include reporting, blocking, moderation, and account controls.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="join">
+    <div class="wrap"><div class="eyebrow">Be part of the beginning</div><h2>Your next chapter could start here.</h2><p>Join the interest list to hear when PEARUS is ready for its first members.</p><button class="btn" onclick="openJoin()">I'm interested</button><p class="notice">This preview does not yet collect or transmit information. The form is a local demonstration only.</p></div>
+  </section>
+</main>
+<footer><div class="wrap foot"><div><strong>PEARUS</strong><br><small>Find Your Perfect Pear.</small></div><small>© <span id="year"></span> PEARUS · A work in progress</small></div></footer>
+
+<div class="modal" id="joinModal" role="dialog" aria-modal="true" aria-labelledby="joinTitle">
+  <div class="dialog">
+    <button class="close" onclick="closeJoin()" aria-label="Close">×</button>
+    <h2 id="joinTitle">Join the PEARUS interest list</h2>
+    <p>This is a preview form. Your information stays in this browser and is not sent anywhere.</p>
+    <form id="interestForm">
+      <div class="field"><label for="firstName">First name</label><input id="firstName" name="firstName" required maxlength="60" autocomplete="given-name"></div>
+      <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" required maxlength="120" autocomplete="email"></div>
+      <div class="field"><label for="goal">What are you hoping to find?</label><select id="goal" name="goal"><option>Long-term relationship</option><option>Marriage-minded connection</option><option>Meaningful dating</option><option>Still figuring it out</option></select></div>
+      <button class="btn" type="submit" style="width:100%">Save preview entry</button>
+      <div class="toast" id="formToast" role="status">Preview saved on this device. This is not a live signup.</div>
+    </form>
+  </div>
+</div>
 <script>
-const sample=[['Michelle',48,'Mobile area','🌷',['Affectionate','Playful','Movies'],'Enjoys nights out and quiet evenings. Values kindness and consistency.'],['Dana',51,'Eastern Shore','☀️',['Beach days','Cooking','Family'],'Likes simple plans, good conversation, and laughter.'],['Erin',46,'West Mobile','🎬',['Live music','Movies','Crafts'],'Independent and warm. Looking for companionship that grows naturally.']];
-sample.forEach(p=>{let d=document.createElement('article');d.className='person';d.innerHTML=`<div class="avatar">${p[3]}</div><h3>${p[0]}, ${p[1]}</h3><div class="muted">${p[2]} · Fictional</div><div>${p[4].map(t=>`<span class="tag">${t}</span>`).join('')}</div><p class="muted">${p[5]}</p><button class="secondary" onclick="alert('Demo only: nobody is contacted or notified.')">Request introduction</button>`;document.querySelector('#cards').append(d)});
-const ids=['name','age','area','distance','goal','pace','interests','about'], form=document.querySelector('#form'), status=document.querySelector('#status');
-form.onsubmit=e=>{e.preventDefault();let data={};ids.forEach(id=>data[id]=document.getElementById(id).value);localStorage.setItem('pm_profile_draft',JSON.stringify(data));status.hidden=false;status.textContent='Draft saved on this device only. It has not been uploaded or shared.'};
-document.querySelector('#clear').onclick=()=>{localStorage.removeItem('pm_profile_draft');form.reset();status.hidden=false;status.textContent='Local draft cleared.'};
-try{let d=JSON.parse(localStorage.getItem('pm_profile_draft')||'null');if(d){ids.forEach(id=>document.getElementById(id).value=d[id]||'');status.hidden=false;status.textContent='Loaded your saved local draft.'}}catch(e){}
-</script></body></html>
+  const modal=document.getElementById('joinModal');
+  function openJoin(){modal.classList.add('open');document.getElementById('firstName').focus()}
+  function closeJoin(){modal.classList.remove('open')}
+  modal.addEventListener('click',e=>{if(e.target===modal)closeJoin()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeJoin()});
+  document.getElementById('year').textContent=new Date().getFullYear();
+  document.getElementById('interestForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const data=Object.fromEntries(new FormData(e.target).entries());
+    const entries=JSON.parse(localStorage.getItem('pearus_preview_entries')||'[]');
+    entries.push({...data,savedAt:new Date().toISOString()});
+    localStorage.setItem('pearus_preview_entries',JSON.stringify(entries));
+    document.getElementById('formToast').classList.add('show');
+    e.target.reset();
+  });
+</script>
+</body>
+</html>
