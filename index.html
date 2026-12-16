@@ -40,7 +40,7 @@
 <body>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="PEARUS home"><img src="pearus-logo.webp"alt="PEARUS" style="width: 110px;height:auto;display:block;"></a>
+    <a class="brand" href="#top" aria-label="PEARUS home"><img src="pearus-logo.webp" alt="PEARUS — Find Your Perfect Pear" style="width:110px;height:auto;display:block;"></a>
     <nav class="links" aria-label="Main navigation">
       <a href="#how">How it works</a><a href="#values" class="hide-mobile">Our approach</a><a href="#examples" class="hide-mobile">Examples</a>
     </nav>
@@ -96,7 +96,7 @@
   </section>
 
   <section class="join">
-    <div class="wrap"><div class="eyebrow">Be part of the beginning</div><h2>Your next chapter could start here.</h2><p>Join the interest list to hear when PEARUS is ready for its first members.</p><button class="btn" onclick="openJoin()">I'm interested</button><p class="notice">This preview does not yet collect or transmit information. The form is a local demonstration only.</p></div>
+    <div class="wrap"><div class="eyebrow">Be part of the beginning</div><h2>Your next chapter could start here.</h2><p>Join the interest list to hear when PEARUS is ready for its first members.</p><button class="btn" onclick="openJoin()">I'm interested</button><p class="notice">The interest form is being prepared. No personal information is collected or transmitted yet.</p></div>
   </section>
 </main>
 <footer><div class="wrap foot"><div><strong>PEARUS</strong><br><small>Find Your Perfect Pear.</small></div><small>© <span id="year"></span> PEARUS · A work in progress</small></div></footer>
@@ -105,13 +105,16 @@
   <div class="dialog">
     <button class="close" onclick="closeJoin()" aria-label="Close">×</button>
     <h2 id="joinTitle">Join the PEARUS interest list</h2>
-    <p>This is a preview form. Your information stays in this browser and is not sent anywhere.</p>
+    <p>We’re preparing the PEARUS launch list. This is a demonstration only—nothing you enter will be saved or sent.</p>
     <form id="interestForm">
       <div class="field"><label for="firstName">First name</label><input id="firstName" name="firstName" required maxlength="60" autocomplete="given-name"></div>
       <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" required maxlength="120" autocomplete="email"></div>
       <div class="field"><label for="goal">What are you hoping to find?</label><select id="goal" name="goal"><option>Long-term relationship</option><option>Marriage-minded connection</option><option>Meaningful dating</option><option>Still figuring it out</option></select></div>
-      <button class="btn" type="submit" style="width:100%">Save preview entry</button>
-      <div class="toast" id="formToast" role="status">Preview saved on this device. This is not a live signup.</div>
+      <div class="field"><label><input id="adultConfirm" type="checkbox" required style="width:auto;margin-right:8px"> I confirm I am 18 or older.</label></div>
+      <div class="field"><label><input id="updatesConsent" type="checkbox" required style="width:auto;margin-right:8px"> I agree to be contacted by PEARUS about launch updates.</label></div>
+      <p class="notice" style="text-align:left">When the real signup list is connected, we’ll explain how your information is used before collecting it. You can leave this preview without submitting anything.</p>
+      <button class="btn" type="submit" style="width:100%">Preview my signup</button>
+      <div class="toast" id="formToast" role="status" aria-live="polite">That’s what the signup experience will look like. This was only a preview—nothing was saved or sent.</div>
     </form>
   </div>
 </div>
@@ -124,12 +127,8 @@
   document.getElementById('year').textContent=new Date().getFullYear();
   document.getElementById('interestForm').addEventListener('submit',e=>{
     e.preventDefault();
-    const data=Object.fromEntries(new FormData(e.target).entries());
-    const entries=JSON.parse(localStorage.getItem('pearus_preview_entries')||'[]');
-    entries.push({...data,savedAt:new Date().toISOString()});
-    localStorage.setItem('pearus_preview_entries',JSON.stringify(entries));
     document.getElementById('formToast').classList.add('show');
-    e.target.reset();
+    e.target.querySelector('button[type="submit"]').textContent='Preview complete';
   });
 </script>
 </body>
